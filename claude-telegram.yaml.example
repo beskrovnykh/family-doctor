@@ -1,0 +1,24 @@
+token: ${FAMILY_DOCTOR_BOT_TOKEN}
+workspace: .
+whitelist: [PARTNER_A_TELEGRAM_ID, PARTNER_B_TELEGRAM_ID]
+permission_mode: bypassPermissions
+timeout: 3600
+session_namespace: familydoctor
+allow_groups: true
+strict_mcp_config: true
+modules:
+  - import: ./modules/identify.mjs
+    options:
+      user_names:
+        PARTNER_A_TELEGRAM_ID: "Partner A Name"
+        PARTNER_B_TELEGRAM_ID: "Partner B Name"
+  - import: ./modules/voice.mjs
+    options:
+      language: ru
+  - import: ./modules/reminder.mjs
+    options:
+      dm_after_days: 2
+      group_after_days: 4
+      user_names:
+        PARTNER_A_TELEGRAM_ID: "Partner A Name"
+        PARTNER_B_TELEGRAM_ID: "Partner B Name"
